@@ -1,0 +1,50 @@
+{
+  "cli": {
+    "version": "latest",
+    "requireCommit": true
+  },
+  "build": {
+    "development": {
+      "developmentClient": true,
+      "distribution": "internal",
+      "ios": {
+        "simulator": true
+      },
+      "android": {
+        "buildType": "debug"
+      }
+    },
+    "preview": {
+      "distribution": "internal",
+      "ios": {
+        "simulator": true
+      },
+      "android": {
+        "buildType": "debug"
+      }
+    },
+    "production": {
+      "distribution": "store",
+      "ios": {
+        "simulator": false
+      },
+      "android": {
+        "buildType": "release",
+        "gradleArgs": ["--no-daemon"]
+      }
+    }
+  },
+  "submit": {
+    "production": {
+      "ios": {
+        "appleId": "your-apple-id@example.com",
+        "ascAppId": "1234567890",
+        "sku": "SKU_APPLE",
+        "teamId": "YOUR_TEAM_ID"
+      },
+      "android": {
+        "serviceAccountKeyFile": "./google-play-service-account.json"
+      }
+    }
+  }
+}
