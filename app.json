@@ -1,100 +1,17 @@
 {
-  "name": "safelink",
-  "version": "1.0.0",
-  "main": "expo-router/entry",
-  "scheme": "safelink",
-  "web": {
-    "bundler": "metro",
-    "output": "single",
-    "favicon": "./assets/favicon.png"
-  },
-  "ios": {
-    "supportsTablet": true,
-    "bundleIdentifier": "com.safelink.app",
-    "infoPlist": {
-      "NSLocationWhenInUseUsageDescription": "SafeLink needs your location to send to emergency contacts when you trigger SOS.",
-      "NSLocationAlwaysAndWhenInUseUsageDescription": "SafeLink needs background location access to alert your emergency contacts.",
-      "NSCameraUsageDescription": "SafeLink needs camera access to capture photos for safety documentation.",
-      "NSPhotoLibraryUsageDescription": "SafeLink needs photo library access to attach images to emergency reports.",
-      "NSContactsUsageDescription": "SafeLink needs access to your contacts to add emergency contacts.",
-      "UIBackgroundModes": ["location", "remote-notification"]
+  "expo": {
+    "name": "SafeLink",
+    "slug": "safelink",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "automatic",
+    "assetBundlePatterns": ["**/*"],
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.safelink.app"
+    },
+    "android": {
+      "package": "com.safelink.app"
     }
-  },
-  "android": {
-    "adaptiveIcon": {
-      "foregroundImage": "./assets/adaptive-icon.png",
-      "backgroundColor": "#ffffff"
-    },
-    "package": "com.safelink.app",
-    "permissions": [
-      "ACCESS_FINE_LOCATION",
-      "ACCESS_COARSE_LOCATION",
-      "ACCESS_BACKGROUND_LOCATION",
-      "SEND_SMS",
-      "CAMERA",
-      "READ_CONTACTS",
-      "WRITE_CONTACTS"
-    ],
-    "config": {
-      "googleMaps": {
-        "apiKey": "YOUR_GOOGLE_MAPS_API_KEY"
-      }
-    }
-  },
-  "plugins": [
-    "expo-router",
-    [
-      "expo-location",
-      {
-        "locationAlwaysAndWhenInUsePermission": "SafeLink needs your location to send to emergency contacts when you trigger SOS."
-      }
-    ],
-    [
-      "expo-notifications",
-      {
-        "icon": "./assets/notification-icon.png",
-        "color": "#FF4757",
-        "sounds": ["./assets/alarm.wav"]
-      }
-    ],
-    [
-      "expo-image-picker",
-      {
-        "photosPermission": "SafeLink needs photo access for safety documentation",
-        "cameraPermission": "SafeLink needs camera access for safety documentation"
-      }
-    ],
-    "expo-sharing",
-    "expo-updates",
-    [
-      "expo-dev-client",
-      {
-        "usesLocalhost": true
-      }
-    ]
-  ],
-  "experiments": {
-    "typedRoutes": true,
-    "useClient": true
-  },
-  "extra": {
-    "eas": {
-      "projectId": "YOUR_EAS_PROJECT_ID"
-    },
-    "supabaseUrl": "YOUR_SUPABASE_URL",
-    "supabaseAnonKey": "YOUR_SUPABASE_ANON_KEY"
-  },
-  "runtimeVersion": {
-    "policy": "appVersion"
-  },
-  "updates": {
-    "codeSigningCertificate": "./code-signing-cert.pem",
-    "codeSigningMetadata": {
-      "keyid": "main",
-      "alg": "rsa-v1_5-sha256",
-      "key": "./code-signing-public-key.pem"
-    },
-    "fallbackToCacheTimeout": 0,
-    "checkAutomatically": "onLaunch"
   }
 }
